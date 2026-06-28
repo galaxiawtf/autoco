@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Nitro Type Auto-Correct",
+  "version": "3.2.0",
+  "description": "Every key you press auto-corrects to the right character on Nitro Type",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["*://*.nitrotype.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.nitrotype.com/*"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
